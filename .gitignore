@@ -1,0 +1,7 @@
+# Hasil compile
+*.o
+*.exe
+
+# File otomatis Dev-C++
+Makefile.win
+*.layout
