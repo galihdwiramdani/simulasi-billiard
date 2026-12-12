@@ -1,0 +1,169 @@
+SIMULASI BILLIARD - MODE SOLO (8-BALL)
+======================================
+Proyek mata kuliah Desain dan Pemrograman Berorientasi Objek (DPBO)
+Program Studi Ilmu Komputer, FMIPA, Universitas Negeri Jakarta, 2026
+Dosen pengampu : Ir. Samudra Adi Guna, M.T.
+Kelompok       : Galih Dwi Ramdani      (1313625061)
+                 Kaysa Az-zahra Putri   (1313625056)
+                 Alya Naurah Fahria     (1313625066)
+
+
+1. KONSEP PERMAINAN
+-------------------
+- Dimainkan oleh satu pemain (tanpa lawan, tanpa bot, tanpa multiplayer).
+- Tujuan: memasukkan seluruh 15 bola warna ke enam lubang, lalu
+  menutup dengan bola 8.
+- Bola putih dipakai untuk membidik dan memukul bola sasaran.
+- Penilaian dilakukan setelah semua bola berhenti.
+
+
+2. ATURAN
+---------
+- Bola warna masuk            : permainan lanjut, sisa target berkurang.
+- Tidak ada bola masuk        : permainan lanjut.
+- Bola putih tidak mengenai
+  bola apa pun                : pelanggaran (hanya pesan peringatan).
+- Bola putih masuk lubang     : pelanggaran; bola putih dikembalikan ke
+                                dekat garis kepala meja pada titik yang
+                                tidak menumpuk bola lain.
+
+Aturan bola 8:
+  a. Semua bola target sudah masuk (tinggal bola 8):
+       bola 8 boleh langsung dibidik; bila masuk -> MENANG.
+  b. Masih ada bola target di meja:
+       - SENGAJA (bola putih mengenai bola 8 lebih dulu) lalu masuk
+         -> KALAH.
+       - TIDAK SENGAJA (bola putih mengenai bola lain lebih dulu, bola 8
+         ikut masuk karena tumbukan berantai) -> MENANG.
+  c. Bola putih dan bola 8 masuk bersamaan -> KALAH.
+
+Catatan: pada 8-ball standar, bola 8 yang masuk terlalu dini selalu
+membuat pemain kalah. Pada mode solo, kekalahan hanya diberikan bila
+bola 8 memang dibidik lebih awal.
+
+
+3. KONTROL
+----------
+- Gerakkan mouse                 : mengatur arah bidik.
+- Tahan klik kiri, tarik mouse
+  menjauhi arah bidik            : mengatur tenaga pukulan.
+- Lepas klik kiri                : memukul bola putih.
+- R atau tombol Susun Ulang      : mulai permainan baru.
+- Esc atau tombol <              : kembali ke menu.
+- F11 atau tombol FULL           : layar penuh / jendela.
+- Tombol GARIS BIDIK             : tampilkan / sembunyikan panduan bidik.
+
+
+4. PANDUAN BIDIK
+----------------
+- Garis merah  : arah bidik dari bola putih menuju titik tumbukan.
+- Titik pink   : perkiraan titik kontak bola putih dengan bola sasaran.
+- Garis kuning : perkiraan lintasan bola sasaran setelah tumbukan sampai
+                 bantalan meja.
+
+
+5. STRUKTUR REPOSITORY
+----------------------
+simulasi-billiard/
+  README.md
+  .gitignore
+  docs/
+    CATATAN_Billiard.txt
+  Source_Code/
+    Simulasi_Billiard_Solo.dev   berkas proyek Dev-C++
+    sfml-graphics-2.dll
+    sfml-system-2.dll
+    sfml-window-2.dll
+    include/                     15 berkas header (.hpp)
+    src/                         14 berkas sumber (.cpp)
+
+
+6. KONFIGURASI DAN CARA COMPILE
+-------------------------------
+Lingkungan:
+  - Windows
+  - Dev-C++ 5.11, compiler TDM-GCC 4.9.2 64-bit
+  - SFML 2.4.2 (GCC 4.9.2 TDM 64-bit)
+  - Opsi compiler: -std=c++11
+
+Langkah:
+  1. Ekstrak SFML, misalnya ke C:\SFML-2.4.2\SFML-2.4.2.
+  2. Buka Source_Code\Simulasi_Billiard_Solo.dev di Dev-C++.
+  3. Project > Project Options > Directories:
+       Include : <folder SFML>\include  dan  include (folder proyek)
+       Library : <folder SFML>\lib
+  4. Tab Parameters, linker:
+       -lsfml-graphics -lsfml-window -lsfml-system
+       -lopengl32 -lwinmm -lgdi32
+  5. Execute > Rebuild All, lalu Execute > Run.
+  6. File .exe membutuhkan sfml-graphics-2.dll, sfml-window-2.dll, dan
+     sfml-system-2.dll di folder yang sama. DLL harus 64-bit dan versi
+     2.4.2.
+
+PENTING:
+  - Setelah file .hpp berubah, gunakan Rebuild All. Dev-C++ tidak
+    mengompilasi ulang file lain secara otomatis; akibatnya program
+    dapat menampilkan jendela putih lalu menutup sendiri.
+  - Semua file .cpp dan .hpp harus terdaftar pada proyek (29 file).
+    Folder include proyek wajib ada pada Include Directories karena
+    file .cpp memakai #include "Nama.hpp" tanpa awalan folder.
+
+
+7. PARAMETER UTAMA (Constants.hpp)
+----------------------------------
+  Layar logis (WINDOW_WIDTH x HEIGHT)  : 800 x 480
+  Meja (TABLE_WIDTH x HEIGHT)          : 500 x 300, mulai (150, 110)
+  Jari-jari bola (BALL_RADIUS)         : 10
+  Jari-jari tangkap lubang             : 18
+  Kecepatan pukulan maksimum           : 900 piksel/detik
+  Gesekan (FRICTION)                   : 140 piksel/detik^2
+  Kecepatan minimum bola bergerak      : 8
+  Pantulan bantalan / antarbola        : 0,8 / 0,95
+  Jarak tarik untuk tenaga penuh       : 150
+  Langkah fisika / batas dt            : 0,004 / 0,025 detik
+
+
+8. DAFTAR CLASS
+---------------
+  PoolBall              bola: gerak, pantulan, tumbukan, status aktif
+  Cushion               bantalan meja
+  Pocket                lubang; captures() menguji bola masuk
+  TableArena            meja, enam bantalan, enam lubang
+  Rack                  susunan 15 bola segitiga
+  ShotCue               tongkat pemukul
+  MouseController       input arah dan tenaga
+  AimGuide              garis bidik, titik kontak, lintasan sasaran
+  SimulationController  pukulan, fisika, deteksi lubang, ShotReport
+  GameRules             penilaian tembakan, menang / kalah
+  GameHud               panel info, pesan, layar akhir
+  MenuScreen            menu utama dan Cara Bermain
+  Ui, Theme             fungsi gambar dan palet warna
+  main.cpp              game loop, layar penuh, penghubung class
+
+Alur satu tembakan:
+  pukul -> SimulationController menjalankan fisika dan mencatat bola
+  masuk (ShotReport) -> semua bola berhenti -> GameRules menilai ->
+  HUD menampilkan pesan atau layar akhir.
+
+
+9. PEMECAHAN MASALAH
+--------------------
+  "Constants.hpp: No such file or directory"
+      -> folder include proyek belum ada di Include Directories.
+  "SFML/Graphics.hpp: No such file or directory"
+      -> folder include SFML belum diatur.
+  Jendela putih lalu menutup
+      -> Execute > Rebuild All.
+  "sfml-graphics-2.dll was not found"
+      -> salin tiga DLL SFML ke folder file .exe.
+  Gagal link / program tidak terbuka
+      -> pastikan SFML dan compiler sama-sama 64-bit.
+
+
+10. BATASAN
+-----------
+  - Hanya satu pemain; tidak ada bot dan multiplayer.
+  - Pembagian solid/stripes dan giliran antarpemain tidak diterapkan.
+  - Tidak ada efek putaran (spin) pada bola putih dan tidak ada suara.
+  - Pelanggaran tidak memiliki penalti selain pesan dan pengembalian
+    bola putih.
