@@ -7,10 +7,6 @@
 
 Simulasi permainan biliar 2D untuk satu pemain, dibuat dengan **C++** dan **SFML 2.4.2** sebagai proyek mata kuliah **Desain dan Pemrograman Berorientasi Objek (DPBO)**. Pemain membidik dengan mouse, mengatur tenaga pukulan, lalu memasukkan 15 bola warna ke enam lubang dan menutup permainan dengan bola 8.
 
-<!-- Tambahkan tangkapan layar di docs/images/, lalu hapus tanda komentar pada baris berikut.
-![Tampilan permainan](docs/images/gameplay.png)
--->
-
 ## Daftar Isi
 - [Fitur](#fitur)
 - [Cara Bermain](#cara-bermain)
@@ -78,15 +74,24 @@ Permainan dimainkan oleh **satu pemain** tanpa lawan atau bot. Tujuannya memasuk
 ## Struktur Repository
 ```
 simulasi-billiard/
-├── README.md
-├── .gitignore
 ├── docs/
-│   └── CATATAN_Billiard.txt        Catatan konsep, aturan, dan konfigurasi
-└── Source_Code/
-    ├── Simulasi_Billiard_Solo.dev  Berkas proyek Dev-C++
-    ├── sfml-*-2.dll                DLL SFML (graphics, system, window)
-    ├── include/                    Berkas header (.hpp)
-    └── src/                        Berkas sumber (.cpp)
+│   ├── images/                                 Dokumentasi tangkapan layar aplikasi
+│   │   ├── Cara Bermain.png
+│   │   ├── Menu Utama.png
+│   │   ├── Pengaktifan Fitur Tertentu.png
+│   │   ├── Tampilan Arena.jpeg
+│   │   ├── Tampilan kalah.jpeg
+│   │   └── Tampilan Menang.jpeg
+│   └── CATATAN_Billiard.txt                    Catatan konsep, aturan, dan konfigurasi
+├── Source_Code/
+│   ├── include/                                Berkas header (.hpp)
+│   ├── src/                                    Berkas sumber (.cpp)
+│   ├── sfml-graphics-2.dll                     DLL SFML Graphics
+│   ├── sfml-system-2.dll                       DLL SFML System
+│   ├── sfml-window-2.dll                       DLL SFML Window
+│   └── Simulasi_Billiard_Solo.dev              Berkas proyek Dev-C++
+├── .gitignore
+└── README.md
 ```
 
 ## Rancangan Class
